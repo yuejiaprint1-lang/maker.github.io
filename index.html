@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b35">
+<title>線上報價洽詢｜岳佳印刷設計</title>
+<style>
+:root{--green:#173b35;--green2:#24594e;--ink:#202725;--muted:#68736f;--line:#dce4e0;--bg:#f5f7f5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;line-height:1.6}
+header{background:var(--green);color:#fff;padding:27px 18px 30px}header .inner,main,.foot{max-width:760px;margin:auto}
+.brand{font-size:13px;letter-spacing:.13em;opacity:.8}h1{font-size:25px;margin:8px 0 4px}header p{margin:0;color:#d9e7e1;font-size:14px}
+main{padding:20px 14px 44px}.intro{font-size:14px;color:var(--muted);margin:0 0 17px}
+.progress{height:5px;background:#e3e9e5;border-radius:9px;overflow:hidden;margin-bottom:18px}.bar{height:100%;width:25%;background:var(--green2);transition:width .2s}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 3px 14px #183c3510}
+.step{font-size:12px;color:var(--green2);font-weight:700;letter-spacing:.08em}.card h2{font-size:19px;margin:3px 0 15px}
+label,.label{display:block;font-size:14px;font-weight:650;margin:14px 0 7px}.hint{font-size:12px;color:var(--muted);font-weight:400}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cfd9d3;border-radius:9px;background:#fff;color:var(--ink);font:inherit;font-size:15px}
+textarea{min-height:85px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.choice{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:14px;font-weight:500;cursor:pointer;margin:0}
+.choice input{width:auto;margin:4px 0 0;accent-color:var(--green2)}
+.choice:has(input:checked){border-color:var(--green2);background:#f0f6f2}
+.hidden{display:none!important}.actions{display:flex;gap:10px;margin-top:18px}.btn{border:0;border-radius:10px;padding:13px 18px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--green);color:#fff;flex:1}.secondary{background:#e9efeb;color:var(--green)}
+.note{background:#f0f5f1;border-radius:10px;padding:12px;font-size:12px;color:#52615a;margin-top:14px}
+.notice{font-size:12px;color:var(--muted);margin:12px 0}.required{color:#b43d32}.status{padding:13px;border-radius:10px;margin-top:14px;display:none}.status.ok{display:block;background:#eaf5ed;color:#205c35}.status.err{display:block;background:#fff0ed;color:#963d30}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
+@media(max-width:520px){.choices{grid-template-columns:1fr}.card{padding:16px}.grid{gap:6px}h1{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="inner"><div class="brand">YUE JIA PRINTING & DESIGN</div><h1>線上報價洽詢</h1><p>告訴我們您的需求，岳佳將協助您評估合適的印刷與包裝方案。</p></div></header>
+<main>
+<p class="intro">約 2–4 分鐘即可完成。尚未確定的項目可選擇「請岳佳協助建議」，不需要一次準備所有規格。</p>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<form id="quoteForm">
+<section class="card">
+<div class="step">STEP 01</div><h2>選擇產品類別</h2>
+<div class="choices" id="productChoices">
+<label class="choice"><input type="radio" name="product" value="紙盒包裝" required>紙盒包裝</label>
+<label class="choice"><input type="radio" name="product" value="DM">DM</label>
+<label class="choice"><input type="radio" name="product" value="型錄">型錄</label>
+<label class="choice"><input type="radio" name="product" value="海報">海報</label>
+<label class="choice"><input type="radio" name="product" value="書冊">書冊</label>
+<label class="choice"><input type="radio" name="product" value="卡片">卡片</label>
+<label class="choice"><input type="radio" name="product" value="特殊名片">特殊名片</label>
+<label class="choice"><input type="radio" name="product" value="一般印刷">一般印刷</label>
+</div>
+<div id="boxFields" class="hidden">
+<label>盒型</label><select name="boxType"><option value="">請選擇</option><option>一般彩盒</option><option>插底盒／扣底盒</option><option>抽屜盒</option><option>天地蓋盒</option><option>飛機盒／郵寄盒</option><option>特殊造型盒</option><option>尚未確定，請協助建議</option></select>
+</div>
+<div id="printFields" class="hidden">
+<label>印刷類別</label><div class="choices">
+<label class="choice"><input type="radio" name="printType" value="一般印刷">一般印刷</label>
+<label class="choice"><input type="radio" name="printType" value="特殊印刷">特殊印刷</label>
+</div>
+<label>印刷面別</label><div class="choices">
+<label class="choice"><input type="radio" name="printSide" value="單面印刷">單面印刷</label>
+<label class="choice"><input type="radio" name="printSide" value="雙面印刷">雙面印刷</label>
+</div>
+</div>
+</section>
+<section class="card">
+<div class="step">STEP 02</div><h2>尺寸、用途與數量</h2>
+<label>成品尺寸 <span class="hint">（未確定可留白；單位請選擇）</span></label>
+<div class="grid"><div><input name="length" inputmode="decimal" placeholder="長度"></div><div><input name="width" inputmode="decimal" placeholder="寬度"></div><div><input name="height" inputmode="decimal" placeholder="高度"></div></div>
+<label>尺寸單位</label><select name="unit"><option>cm</option><option>mm</option><option>尚未確定</option></select>
+<label>產品用途</label><input name="usage" placeholder="例如：食品、保養品、企業宣傳、活動使用">
+<label>預計數量</label><select name="quantity" required><option value="">請選擇</option><option>100～500 個／份</option><option>501～1,000 個／份</option><option>1,001～3,000 個／份</option><option>3,001～5,000 個／份</option><option>5,000 個／份以上</option><option>尚未確定，請協助評估</option></select>
+</section>
+<section class="card">
+<div class="step">STEP 03</div><h2>紙材及加工</h2>
+<label>紙材 <span class="hint">（不清楚可選請推薦）</span></label><select name="paper"><option>尚未確定，請岳佳推薦</option><option>銅版紙</option><option>象牙卡</option><option>美術紙</option><option>牛皮紙</option><option>瓦楞紙</option><option>其他／自備指定紙材</option></select>
+<label>加工需求 <span class="hint">（可複選）</span></label><div class="choices">
+<label class="choice"><input type="checkbox" name="finish" value="一般印刷">一般印刷</label>
+<label class="choice"><input type="checkbox" name="finish" value="亮膜／霧膜">亮膜／霧膜</label>
+<label class="choice"><input type="checkbox" name="finish" value="燙金／燙銀">燙金／燙銀</label>
+<label class="choice"><input type="checkbox" name="finish" value="局部UV">局部 UV</label>
+<label class="choice"><input type="checkbox" name="finish" value="壓凸／打凸">壓凸／打凸</label>
+<label class="choice"><input type="checkbox" name="finish" value="特殊軋型">特殊軋型</label>
+<label class="choice"><input type="checkbox" name="finish" value="其他加工">其他加工</label>
+<label class="choice"><input type="checkbox" name="finish" value="尚未確定">尚未確定</label>
+</div>
+<label>預計交期</label><select name="delivery" required><option value="">請選擇</option><option>7 天內</option><option>14 天內</option><option>30 天內</option><option>1～2 個月內</option><option>尚未確定，可配合建議</option></select>
+</section>
+<section class="card">
+<div class="step">STEP 04</div><h2>聯絡資料</h2>
+<label>姓名 <span class="required">*</span></label><input name="name" required autocomplete="name" placeholder="請輸入聯絡人姓名">
+<label>聯絡電話 <span class="required">*</span></label><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="請輸入電話">
+<label>公司／品牌名稱 <span class="hint">（選填）</span></label><input name="company" autocomplete="organization" placeholder="公司或品牌名稱">
+<label>Email <span class="hint">（選填）</span></label><input name="email" type="email" autocomplete="email" placeholder="電子郵件">
+<label>補充需求 <span class="hint">（選填）</span></label><textarea name="notes" placeholder="可補充參考樣式、預算、特殊需求；圖片可於 LINE 對話中傳送。"></textarea>
+<div class="note"><strong>個人資料使用告知</strong><br>您提供的姓名、電話及其他聯絡資料，將由岳佳印刷設計用於本次詢價聯繫、需求確認及報價服務，不作本次詢價以外用途。資料保存期間及刪除方式，請依岳佳正式公布的個人資料保護政策辦理。正式上線前，請將此段補上公司完整名稱、聯絡窗口及保存期限等資訊。</div>
+<label class="choice" style="margin-top:13px"><input type="checkbox" name="privacy" required>我已閱讀並同意上述個人資料使用告知，並同意岳佳為處理本次詢價而聯繫我。<span class="required">*</span></label>
+<div class="actions"><button class="btn primary" type="submit" id="submitBtn">送出詢價需求</button></div>
+<div class="status" id="status" role="status"></div>
+<p class="notice">送出後，岳佳將依您提供的資料進行初步評估；實際報價及交期仍以雙方確認的規格為準。</p>
+</section>
+</form>
+</main>
+<footer>岳佳印刷設計｜YUE JIA PRINTING & DESIGN</footer>
+<script>
+/* 部署 Google Apps Script 後，將下方網址替換成 Web App 網址 */
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxchKyFXR-6qNpCSBUQ0hMXierTau8zFtNIIucSYnJ4_7YEaJpthLmJjJtjXEILpWep/exec";
+const form=document.getElementById('quoteForm'), bar=document.getElementById('bar');
+function selected(name){return form.querySelector('input[name="'+name+'"]:checked')?.value||''}
+form.querySelectorAll('input[name="product"]').forEach(el=>el.addEventListener('change',()=>{
+ const isBox=selected('product')==='紙盒包裝',isPrint=selected('product')==='印刷';
+ document.getElementById('boxFields').classList.toggle('hidden',!isBox);
+ document.getElementById('printFields').classList.toggle('hidden',!isPrint);
+ form.querySelectorAll('input[name="printType"],input[name="printSide"]').forEach(x=>x.required=isPrint);
+ bar.style.width='50%';
+}));
+form.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const status=document.getElementById('status'),btn=document.getElementById('submitBtn');
+ if(SCRIPT_URL.startsWith('請在此')){status.className='status err';status.textContent='目前尚未連接資料表。請先完成 Google Sheets 與 Apps Script 設定，再正式開放客戶送出。';return;}
+ const data=Object.fromEntries(new FormData(form).entries());
+ data.finishes=[...form.querySelectorAll('input[name="finish"]:checked')].map(x=>x.value).join('、');
+ data.product=selected('product');data.printType=selected('printType');data.printSide=selected('printSide');
+ data.submittedAt=new Date().toISOString();
+ btn.disabled=true;btn.textContent='資料送出中…';
+ try{
+  await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
+  status.className='status ok';status.textContent='已送出詢價資料。若網路連線正常，資料將傳送至岳佳詢價紀錄；如需補充圖片，歡迎透過 LINE 傳送。';
+  form.reset();document.getElementById('boxFields').classList.add('hidden');document.getElementById('printFields').classList.add('hidden');bar.style.width='25%';
+ }catch(err){status.className='status err';status.textContent='送出時發生問題，請稍後重試，或直接透過 LINE 聯絡岳佳。';}
+ finally{btn.disabled=false;btn.textContent='送出詢價需求';}
+});
+</script>
+</body>
+</html>
