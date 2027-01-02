@@ -26,7 +26,10 @@ textarea{min-height:85px;resize:vertical}.grid{display:grid;grid-template-column
 .note{background:#f0f5f1;border-radius:10px;padding:12px;font-size:12px;color:#52615a;margin-top:14px}
 .notice{font-size:12px;color:var(--muted);margin:12px 0}.required{color:#b43d32}.status{padding:13px;border-radius:10px;margin-top:14px;display:none}.status.ok{display:block;background:#eaf5ed;color:#205c35}.status.err{display:block;background:#fff0ed;color:#963d30}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
-@media(max-width:520px){.choices{grid-template-columns:1fr}.card{padding:16px}.grid{gap:6px}h1{font-size:22px}}
+.line-btn{background:#06c755;color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.line-btn:hover{background:#05b04b}
+.line-link{color:#06a547;font-weight:700;text-decoration:underline}
+@media(max-width:520px){.choices{grid-template-columns:1fr}.card{padding:16px}.grid{gap:6px}h1{font-size:22px}.actions{flex-direction:column}}
 </style>
 </head>
 <body>
@@ -91,9 +94,13 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
 <label>公司／品牌名稱 <span class="hint">（選填）</span></label><input name="company" autocomplete="organization" placeholder="公司或品牌名稱">
 <label>Email <span class="hint">（選填）</span></label><input name="email" type="email" autocomplete="email" placeholder="電子郵件">
 <label>補充需求 <span class="hint">（選填）</span></label><textarea name="notes" placeholder="可補充參考樣式、預算、特殊需求；圖片可於 LINE 對話中傳送。"></textarea>
+<p class="hint" style="margin:6px 0 0">已有參考圖或刀模檔？歡迎直接 <a class="line-link" href="https://line.me/R/ti/p/@xwo5691w" target="_blank" rel="noopener">加岳佳 LINE（@xwo5691w）傳送</a>。</p>
 <div class="note"><strong>個人資料使用告知</strong><br>您提供的姓名、電話及其他聯絡資料，將由岳佳印刷設計用於本次詢價聯繫、需求確認及報價服務，不作本次詢價以外用途。資料保存期間及刪除方式，請依岳佳正式公布的個人資料保護政策辦理。正式上線前，請將此段補上公司完整名稱、聯絡窗口及保存期限等資訊。</div>
 <label class="choice" style="margin-top:13px"><input type="checkbox" name="privacy" required>我已閱讀並同意上述個人資料使用告知，並同意岳佳為處理本次詢價而聯繫我。<span class="required">*</span></label>
-<div class="actions"><button class="btn primary" type="submit" id="submitBtn">送出詢價需求</button></div>
+<div class="actions">
+  <button class="btn primary" type="submit" id="submitBtn">送出詢價需求</button>
+  <a class="btn line-btn" href="https://line.me/R/ti/p/@xwo5691w" target="_blank" rel="noopener">LINE 直接洽詢</a>
+</div>
 <div class="status" id="status" role="status"></div>
 <p class="notice">送出後，岳佳將依您提供的資料進行初步評估；實際報價及交期仍以雙方確認的規格為準。</p>
 </section>
@@ -123,9 +130,13 @@ form.addEventListener('submit',async e=>{
  btn.disabled=true;btn.textContent='資料送出中…';
  try{
   await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});
-  status.className='status ok';status.textContent='已送出詢價資料。若網路連線正常，資料將傳送至岳佳詢價紀錄；如需補充圖片，歡迎透過 LINE 傳送。';
+  status.className='status ok';
+  status.innerHTML='已送出詢價資料！我們將儘快評估並聯繫您。如需補充參考圖片或檔案，歡迎點擊 <a class="line-link" href="https://line.me/R/ti/p/@xwo5691w" target="_blank" rel="noopener">加岳佳 LINE（@xwo5691w）傳送</a>。';
   form.reset();document.getElementById('boxFields').classList.add('hidden');document.getElementById('printFields').classList.add('hidden');bar.style.width='25%';
- }catch(err){status.className='status err';status.textContent='送出時發生問題，請稍後重試，或直接透過 LINE 聯絡岳佳。';}
+ }catch(err){
+  status.className='status err';
+  status.innerHTML='送出時發生問題，請稍後重試，或直接點擊 <a class="line-link" href="https://line.me/R/ti/p/@xwo5691w" target="_blank" rel="noopener">加岳佳 LINE 聯絡我們</a>。';
+ }
  finally{btn.disabled=false;btn.textContent='送出詢價需求';}
 });
 </script>
